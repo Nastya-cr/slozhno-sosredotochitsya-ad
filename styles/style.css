@@ -1,5 +1,297 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text-color, #f1b2ce);
+  font-family: var(--page-font, monospace);
+  font-size: var(--text-size, 18px);
+  line-height: 1.3;
+  background-color: var(--background-color, #000028);
+  background-image: var(
+    --background-image,
+    url('../images/cover-image-dark.png')
+  );
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  color: var(--menu-color, #ff0070);
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--page-padding, 10px);
+  inset-inline-end: var(--page-padding, 10px);
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--page-padding, 10px);
+  inset-inline-start: var(--page-padding, 10px);
+  border-block-end: 1px solid currentColor;
+  border-inline-start: 1px solid currentColor;
+}
+
+.header,
+.footer {
+  min-block-size: var(--cover-min-height, 668px);
+  block-size: 100vh;
+  padding: var(--page-padding, 10px);
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--page-padding, 10px);
+  inset-inline-end: calc(var(--page-padding, 10px) + 9px);
+  display: var(--rec-display, flex);
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color, #ff0070);
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: center;
+  color: var(--menu-color, #ff0070);
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  display: block;
+  border: 1px solid transparent;
+  padding: 1px 13px;
+  line-height: 1;
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--menu-hover-color, rgb(255 0 112 / 0.4));
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.cover-title {
+  color: var(--cover-color, #db00ff);
+  font-size: var(--cover-font-size, 7.25rem);
+  font-weight: 700;
+  line-height: 0.825;
+  text-shadow: 4px 4px 0 var(--accent-color, #ff0070);
+}
+
+.header__description {
+  justify-self: end;
+  align-self: center;
+  font-weight: 700;
+}
+
+.title-decor {
+  color: var(--decor-text-color, #000028);
+  background-color: var(--accent-color, #ff0070);
+}
+
+.content {
+  display: grid;
+  gap: 50px;
+  padding: 40px var(--page-padding, 10px);
+}
+
+.section,
+.section__articles {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-inline-size: 0;
+}
+
+.section__title {
+  color: var(--heading-color, #ff0070);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.card {
+  min-inline-size: 0;
+}
+
+.card__title {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.card__title_regular {
+  font-weight: 400;
+}
+
+.card__text {
+  margin-block-start: 10px;
+}
+
+.text-link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color, #ff0070);
+}
+
+.text-link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.text-link:focus {
+  outline: none;
+}
+
+.text-link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery,
+.gallery__images {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+}
+
+.footer__title {
+  text-shadow: 2px 2px 0 var(--accent-color, #ff0070);
+}
+
+@media (width >= 768px) {
+  .header .cover-title {
+    margin-inline-start: calc(-1 * var(--page-padding, 20px));
+  }
+
+  .header__description {
+    inline-size: 50%;
+  }
+
+  .content {
+    gap: 80px;
+    padding-block: 60px;
+  }
+
+  .section_type_reasons,
+  .section_type_advice {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section_type_distractions .section__title {
+    inline-size: calc((100% - 40px) / 3);
+  }
+
+  .gallery,
+  .gallery__images {
+    gap: 20px;
+  }
+
+  .gallery__images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'sunset sunset ice-cream'
+      'tape books ice-cream'
+      'tape street street';
+    align-items: stretch;
+  }
+
+  .gallery__image {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .gallery__image_subject_sunset {
+    grid-area: sunset;
+  }
+
+  .gallery__image_subject_ice-cream {
+    grid-area: ice-cream;
+  }
+
+  .gallery__image_subject_tape {
+    grid-area: tape;
+  }
+
+  .gallery__image_subject_books {
+    grid-area: books;
+  }
+
+  .gallery__image_subject_street {
+    grid-area: street;
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    justify-self: center;
+    align-self: start;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section_type_reasons,
+  .section_type_advice {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section_type_reasons .section__articles,
+  .section_type_advice .section__articles {
+    grid-column: span 2;
+  }
+
+  .section_type_distractions .section__articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
